@@ -1,0 +1,859 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Ricardo Sánchez">
+      
+      
+      
+        <link rel="prev" href="../2.2.%20Pathfinding%202D/">
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.0">
+    
+    
+      
+        <title>Unitat 2.3. Pathfinding 2D amb plataformes - Programació en Xarxa i Intel·ligència Artificial</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.9f615399.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.649f08f9.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Noto Sans";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/my.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="amber">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#23-pathfinding-2d-amb-plataformes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Programació en Xarxa i Intel·ligència Artificial" class="md-header__button md-logo" aria-label="Programació en Xarxa i Intel·ligència Artificial" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programació en Xarxa i Intel·ligència Artificial
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unitat 2.3. Pathfinding 2D amb plataformes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Programació en Xarxa i Intel·ligència Artificial" class="md-nav__button md-logo" aria-label="Programació en Xarxa i Intel·ligència Artificial" data-md-component="logo">
+      
+  <img src="../../stylesheets/logo_me_blanc.png" alt="logo">
+
+    </a>
+    Programació en Xarxa i Intel·ligència Artificial
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Programació en xarxa i intel·ligència artificial
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    U02.  IA i aprenentatge automàtic
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            U02.  IA i aprenentatge automàtic
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.1.%20Introducci%C3%B3%20al%20pathfinding%20copy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.1. Introducció al pathfinding
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.2.%20Pathfinding%202D/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.2. Pathfinding 2D
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Unitat 2.3. Pathfinding 2D amb plataformes
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Unitat 2.3. Pathfinding 2D amb plataformes
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#configuracio-del-projecte" class="md-nav__link">
+    Configuració del projecte
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguiment-sense-pathfinding" class="md-nav__link">
+    Seguiment sense pathfinding
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#afegir-component-de-pathfinding" class="md-nav__link">
+    Afegir component de pathfinding
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pathfinding-2d-personalitzat" class="md-nav__link">
+    Pathfinding 2D personalitzat
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tasques" class="md-nav__link">
+    Tasques
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#configuracio-del-projecte" class="md-nav__link">
+    Configuració del projecte
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguiment-sense-pathfinding" class="md-nav__link">
+    Seguiment sense pathfinding
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#afegir-component-de-pathfinding" class="md-nav__link">
+    Afegir component de pathfinding
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pathfinding-2d-personalitzat" class="md-nav__link">
+    Pathfinding 2D personalitzat
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tasques" class="md-nav__link">
+    Tasques
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="23-pathfinding-2d-amb-plataformes">2.3 Pathfinding 2D amb plataformes</h1>
+<p>En aquesta secció, implementarem el pathfinding 2D utilitzant el paquet A* Pathfinding Project vist anteriorment, però adaptat a un escenari amb plataformes i obstacles. </p>
+<h2 id="configuracio-del-projecte">Configuració del projecte</h2>
+<p>Descarrega el projecte de Github des de <a href="https://github.com/ricardoprofe/pathfinding_fisiques_base_PXIA_25_26">aquest enllaç</a> i obriu-lo amb Unity.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/scene_skeleton.png" data-title="Escena 2D" data-desc-position="bottom"><img alt="Escena 2D" src="../images/scene_skeleton.png"></a></p>
+<p>Al igual que en el projecte anterior, hem d'instalar el paquet <strong>A* Pathfinding Project</strong>. Si no ho heu fet encara, seguiu els passos descrits en la secció anterior per a instal·lar-lo.</p>
+<h2 id="seguiment-sense-pathfinding">Seguiment sense pathfinding</h2>
+<p>Sense utilitzar algorismes de pathfinding, podem fer que un objecte seguisca a un altre.</p>
+<p>Obre l'script Enemigo.cs i afegeix la següent propietat pública per a l'objectiu (<em>Personaje</em>):</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="n">Transform</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>En el mètode <code>Update()</code>, afegeix el següent codi per a moure l'enemic cap al jugador:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">void</span><span class="w"> </span><span class="nf">Update</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Vector3</span><span class="w"> </span><span class="n">targetPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="n">player</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">z</span><span class="p">);</span>
+<span class="w">    </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">Lerp</span><span class="p">(</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">targetPosition</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Time</span><span class="p">.</span><span class="n">deltaTime</span><span class="p">);</span><span class="w">   </span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">direccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">direccion</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="m">0.01f</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">spriteRenderer</span><span class="p">.</span><span class="n">flipX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">direccion</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0.01f</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">spriteRenderer</span><span class="p">.</span><span class="n">flipX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Només seguim al jugador en l'eix X, mantenint la mateixa posició en l'eix Y i Z. Això és perquè el nostre joc és 2D i no volem que l'enemic camine cap amunt o cap avall.</p>
+<p>També girem el sprite de l'enemic segons la direcció del jugador.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>El mètode <code>Vector3.Lerp()</code> permet interpolar entre dues posicions. En aquest cas, mou l'enemic cap a la posició del jugador a una velocitat determinada per la variable <code>speed</code>.</p>
+</div>
+<p>Posa en marxa el joc. Veuràs que l'enemic va cap al jugador.</p>
+<p>Afegeix una paret (<code>assets/prefabs</code>) que interrompi el camí entre l'enemic i el jugador. Veuràs que l'enemic es queda atascat.</p>
+<p>Per a solucionar aquest problema, podem afegir un GameObject amb un trigger que provoque el salt de l'esquelet. Crea un Empty GameObject i anomena'l <strong>"JumpPoint"</strong>. Mou-lo a la posició de la paret i afegeix-li un component <strong>Box Collider 2D</strong> amb l'opció <em>Is Trigger</em> activada. Ajusta la mida del collider. Col·loca el JumpPoint en vàries posicions per a que l'esquelet puga saltar en diferents punts.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/jump_points.png" data-title="JumpPoint" data-desc-position="bottom"><img alt="JumpPoint" src="../images/jump_points.png"></a></p>
+<p>Podem afegir-li un gizmo per a veure millor la posició del trigger. Crea un nou script anomenat <code>JumpPoint.cs</code> i afegeix el següent codi:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// JumpPoint.cs</span>
+
+<span class="k">void</span><span class="w"> </span><span class="nf">OnDrawGizmos</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Gizmos</span><span class="p">.</span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="n">yellow</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Gizmos</span><span class="p">.</span><span class="n">DrawSphere</span><span class="p">(</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="m">0.25f</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Per a que salte l'esquelet quan arribe al trigger, afegim el següent codi a l'script <code>Esqueleto.cs</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Esqueleto.cs</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Esqueleto</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField, Min(0f)]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">fuerzaSalto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10f</span><span class="p">;</span>
+
+<span class="w">    </span><span class="p">...</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnTriggerEnter2D</span><span class="p">(</span><span class="n">Collider2D</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">isTrigger</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">JumpPoint</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">rb</span><span class="p">.</span><span class="n">AddForce</span><span class="p">(</span><span class="n">Vector2</span><span class="p">.</span><span class="n">up</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">fuerzaSalto</span><span class="p">,</span><span class="w"> </span><span class="n">ForceMode2D</span><span class="p">.</span><span class="n">Impulse</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Això farà que l'esquelet salte quan arribe a un trigger amb el component <code>JumpPoint</code>. Prova el joc amb diferents valors de velocitat i de força de salt, així com disposicions del punts de salt.</p>
+<p>Observeu que l'esquelet activa el salt quan arriba al trigger, encara que no estiga tocant el sòl. Per a solucionar-ho, podem afegir un mètode <code>IsGrounded</code> per a veure si l'esquelet està tocant el sòl abans de saltar.</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Esqueleto</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">ContactFilter2D</span><span class="w"> </span><span class="n">filtroSuelo</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RaycastHit2D</span><span class="o">&gt;</span><span class="w"> </span><span class="n">contactosSuelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">RaycastHit2D</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Awake</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="n">filtroSuelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ContactFilter2D</span><span class="p">();</span>
+<span class="w">        </span><span class="n">filtroSuelo</span><span class="p">.</span><span class="n">useTriggers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="p">...</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsGrounded</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rb</span><span class="p">.</span><span class="n">Cast</span><span class="p">(</span><span class="n">Vector2</span><span class="p">.</span><span class="n">down</span><span class="p">,</span><span class="w"> </span><span class="n">filtroSuelo</span><span class="p">,</span><span class="w"> </span><span class="n">contactosSuelo</span><span class="p">,</span><span class="w"> </span><span class="m">0.05f</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">RaycastHit2D</span><span class="w"> </span><span class="n">contacto</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">contactosSuelo</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">contacto</span><span class="p">.</span><span class="n">collider</span><span class="p">.</span><span class="n">CompareTag</span><span class="p">(</span><span class="s">"suelo"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">contacto</span><span class="p">.</span><span class="n">normal</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0.5f</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>També hem de modificar la condició de salt dins de <code>OnTriggerEnter2D</code> per a que només salte si està tocant el sòl:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">isTrigger</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">JumpPoint</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">IsGrounded</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>La condició <code>player.transform.position.y &gt; transform.position.y + 2</code> és per a que només salte si el jugador està a una certa altura respecte a l'esquelet.</p>
+<p>Posa en marxa el joc i prova'l.</p>
+<p>Un problema que tenim ara és que l'esquelet no pot saltar si el jugador està a la mateixa altura que ell, quan està darrere d'una paret. Això és perquè el trigger està a la mateixa altura que l'esquelet. Per a solucionar-ho, podem crea un nou trigger que servisca per a saltar quan l'esquelet s'apropa a una paret.</p>
+<p>Crea un nou Empty GameObject a partir de l'anterior JumpPoint i anomena'l <strong>"JumpPointWall"</strong>. Crea un nou script anomenat <code>JumpPointWall.cs</code> i afegir-li el codi per a que es mostre un gizmo de color verd. Col·loca 2 JumpPointWall a cada costat de la paret.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/jump_point_wall.png" data-title="JumpPointWall" data-desc-position="bottom"><img alt="JumpPointWall" src="../images/jump_point_wall.png"></a></p>
+<p>Afegeix el següent codi a l'script <code>Esqueleto.cs</code> dins del mètode <code>OnTriggerEnter2D</code> per a que l'esquelet salte quan arribe a un trigger amb el component <code>JumpPointWall</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">isTrigger</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">JumpPointWall</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">IsGrounded</span><span class="p">()</span><span class="w"> </span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rb</span><span class="p">.</span><span class="n">AddForce</span><span class="p">(</span><span class="n">Vector2</span><span class="p">.</span><span class="n">up</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">fuerzaSalto</span><span class="p">,</span><span class="w"> </span><span class="n">ForceMode2D</span><span class="p">.</span><span class="n">Impulse</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Comprova el joc i ajusta els punts de salt i la força de salt fins que l'esquelet puga saltar correctament per a seguir al jugador.</p>
+<p>Ara el problema és que, quan el jugador està a dalt d'una plataforma, l'esquelet no pot pujar. Aquest problema hem de solucionar-lo amb pathfinding, que és el que veurem a continuació.</p>
+<h2 id="afegir-component-de-pathfinding">Afegir component de pathfinding</h2>
+<p>Anem a afegir el component de pathfinding al nostre escenari igual que en el cas anterior. Primer creem un <em>GameObject</em> buit. Nomeneu-lo <strong>"A*"</strong>.</p>
+<p>Seleccioneu el <em>GameObject</em> <strong>"A*"</strong> i feu click a "Add Component". Cerqueu "Pathfinder" i afegiu-lo.</p>
+<p>Dins del component <strong>Pathfinder</strong>, feu click a <em>Graphs -&gt; Add New Graph -&gt; Point Graph</em>.</p>
+<p>Anem a utilitzar un <strong>Point Graph</strong> en lloc d'un <strong>Grid Graph</strong> perquè el nostre escenari té plataformes i no és un espai obert. El Point Graph ens permetrà definir punts de navegació específics en lloc d'una graella completa.</p>
+<p>Per a crear els punts de navegació, primer creem un EmptyObject i l'anomenem <strong>"NavigationGraph"</strong>. Aquest serà el contenidor dels punts de navegació.</p>
+<p>Crea dins varis punts de navegació de manera que cobreixen les plataformes i els camins que vols que l'esquelet puga seguir. Aquests punts seran els nodes del graf de navegació.</p>
+<p>Afegeix el NavigationGraph al camp <strong>Root</strong> del Point Graph dins del component Pathfinder. Això farà que el Point Graph utilitze els punts de navegació que hem creat com a nodes del graf.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>També podem utilitzar el camp <strong>Tag</strong> per identificar els punts de navegació a partir d'una etiqueta específica.</p>
+</div>
+<p>Dins de les propietats del <strong>Point Graph</strong>, ajusteu els següents paràmetres:</p>
+<ul>
+<li><strong>Recursive</strong>: serveix per a utilitzar també els punts fills dels punts dins del graf. El podem deixar activat o desactivat segons com organitzem els punts de navegació.</li>
+<li><strong>MaxDistance</strong>: Un valor entre 5 i 10. És la distància màxima a la qual un node pot connectar-se amb un altre node. Si el valor és 0 es connectarà amb tots els nodes dins del graf.</li>
+<li><strong>Raycast</strong>: activat.<ul>
+<li><strong>Use 2D Physics</strong>: activat. Això farà que el pathfinding utilitze la física 2D per detectar obstacles.</li>
+<li><strong>Mask</strong>: Obstacle. Això farà que el pathfinding detecte els obstacles que hem definit amb la capa <strong>Obstacle</strong>.</li>
+</ul>
+</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/point_graph.png" data-title="Point Graph" data-desc-position="bottom"><img alt="Point Graph" src="../images/point_graph.png"></a></p>
+<p>També ens demanarà afegir un component <code>UnityReferenceHelper</code> al <code>NavigationGraph</code>. Feu click a "Add Component" i afegiu-lo.</p>
+<p>Un cop fet això, feu click a "Scan" per generar el graf de navegació. Depenent del valor de <code>MaxDistance</code> i de la disposició dels punts, apareixeran línies blaves entre els punts que indiquen les connexions entre nodes.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/graph_points.png" data-title="Point Graph Connections" data-desc-position="bottom"><img alt="Point Graph Connections" src="../images/graph_points.png"></a></p>
+<p>Ara, seleccioneu el esquelet i afegiu-li els components <strong>Seeker</strong> i <strong>AIPath</strong>.</p>
+<p>En el component <strong>AIPath</strong>, configureu els següents paràmetres:</p>
+<ul>
+<li><em>Orientation</em>: <em>Y-axis forward (for 2D games)</em>.</li>
+<li><em>Max Speed</em>: 5.</li>
+<li><em>Enable rotation</em>: desactivat.</li>
+</ul>
+<p>Ara afegiu el component "AI Destination Setter" al esquelet. Afegiu el gameobject <strong>Personaje</strong> al camp <strong>Target</strong> del component.</p>
+<p>En l'script <code>Esqueleto.cs</code>, elimineu el codi del mètode <code>Update()</code> que havíem afegit anteriorment per a seguir al jugador. Poseu en marxa el joc. Veureu que l'esquelet segueix al jugador, però seguint els punts de navegació volant.</p>
+<h2 id="pathfinding-2d-personalitzat">Pathfinding 2D personalitzat</h2>
+<p>En aquest apartat usarem el nostre propi codi per a implementar el pathfinding 2D amb físiques.</p>
+<p>En la còpia, elimina el component <strong>AIPath</strong>, però mantén els components <strong>Seeker</strong> i <strong>AI Destination Setter</strong>.</p>
+<p>Posa en marxa el joc. L'esquelet hauria de estar estàtic perquè no té cap codi per a moure's.</p>
+<p>Obre l'script <code>Esqueleto.cs</code> i afegeix la següent línia a la part superior per a incloure el namespace del paquet <em>A* Pathfinding Project</em>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">Pathfinding</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Després crearem una propietat pública per al pròxim punt de cerca (distància a partir de la qual cercarà el pròxim punt), dins de la classe <code>Esqueleto</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">nextWaypointDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3f</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>També necessitarem propietats privades per al camí (<code>Path</code>), per al punt actual del camí i un booleà per saber si hem arribat al final del camí. També necessitarem una referència al component <code>Seeker</code> i al <code>Rigidbody2D</code> per a moure l'enemic:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="n">Rigidbody2D</span><span class="w"> </span><span class="n">rb</span><span class="p">;</span>
+
+<span class="k">private</span><span class="w"> </span><span class="n">Path</span><span class="w"> </span><span class="n">path</span><span class="p">;</span>
+<span class="k">private</span><span class="w"> </span><span class="n">Seeker</span><span class="w"> </span><span class="n">seeker</span><span class="p">;</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">currentWaypoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
+<span class="k">private</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">reachedEndOfPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>A continuació, inicialitzarem la referència al <code>Seeker</code> dins del mètode <code>Start()</code> i començarem a cercar el camí cap a l'objectiu usant el mètode <code>StartPath()</code> on indiquem la posició inicial, la posició final i la funció que es cridarà quan s'acabe de calcular el camí:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">rb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">Rigidbody2D</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="n">seeker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">Seeker</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="n">seeker</span><span class="p">.</span><span class="n">StartPath</span><span class="p">(</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">OnPathComplete</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Ara creem el mètode <code>OnPathComplete()</code> que s'encarregarà de rebre el camí calculat i assignar-lo a la propietat <code>path</code>. També reiniciarem l'índex del punt actual del camí:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnPathComplete</span><span class="p">(</span><span class="n">Path</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// The path is now calculated!</span>
+
+<span class="w">    </span><span class="c1">//Check for errors</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">error</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Error calculating path: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">errorLog</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="c1">// Store the calculated path</span>
+<span class="w">    </span><span class="n">currentWaypoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// Reset waypoint index</span>
+
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>En l'inspector de Unity, assigna el Personatge a la propietat <strong>Target</strong> de l'esquelet. Assigna també una <strong>velocitat</strong> de 6. Posa en marxa el joc i comprova que es dibuixa el camí des de l'esquelet fins al personatge. Però de moment aquest no s'actualitza.</p>
+<p>Per a que es moga, hem de treballar en el mètode <code>Update()</code>. Afegim el següent codi per a moure l'enemic al llarg del camí:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">void</span><span class="w"> </span><span class="nf">Update</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>SI no tenim un camí, no seguim endavant.</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">currentWaypoint</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="n">vectorPath</span><span class="p">.</span><span class="n">Count</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">reachedEndOfPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Aquest codi serveix per a comprovar si hem arribat al final del camí. Si l'índex del punt actual és major o igual que el nombre de punts en el camí, hem arribat al final. Marquem <code>reachedEndOfPath</code> com a cert i eixim del mètode.</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector2</span><span class="p">.</span><span class="n">Distance</span><span class="p">(</span><span class="n">rb</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="n">vectorPath</span><span class="p">[</span><span class="n">currentWaypoint</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nextWaypointDistance</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">currentWaypoint</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Per últim, comprovem si hem arribat prou a prop del punt actual del camí. Si la distància és menor que <code>nextWaypointDistance</code>, incrementem l'índex del punt actual per a passar al següent punt del camí.</p>
+<p>Dins de <code>FixedUpdate()</code>, afegim el següent codi per a moure l'enemic cap al punt actual del camí, utilitzant físiques:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">FixedUpdate</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Vector2</span><span class="w"> </span><span class="n">direction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">Vector2</span><span class="p">)</span><span class="n">path</span><span class="p">.</span><span class="n">vectorPath</span><span class="p">[</span><span class="n">currentWaypoint</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rb</span><span class="p">.</span><span class="n">position</span><span class="p">).</span><span class="n">normalized</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rb</span><span class="p">.</span><span class="n">linearVelocity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="n">direction</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="n">rb</span><span class="p">.</span><span class="n">linearVelocity</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Utilitzem <strong>linearVelocity</strong> per a moure l'enemic cap al punt actual del camí. La velocitat en l'eix X és la direcció cap al punt actual multiplicada per la velocitat de l'enemic, mentre que la velocitat en l'eix Y es manté igual.</p>
+<p>Hem d'assegurar-nos que el esquelet gira en la direcció del moviment. Per a això, afegim el següent codi al final del mètode <code>FixedUpdate()</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rb</span><span class="p">.</span><span class="n">linearVelocityX</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="m">0.1f</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">spriteRenderer</span><span class="p">.</span><span class="n">flipX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">rb</span><span class="p">.</span><span class="n">linearVelocityX</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0.1f</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">spriteRenderer</span><span class="p">.</span><span class="n">flipX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Aquest codi gira el esquelet cap a l'esquerra o cap a la dreta segons la velocitat en l'eix X.</p>
+<p>Al posar en marxa el joc, el esquelet hauria de moure's cap al personatge. Però no actualitza el camí quan canvia la posició del personatge.</p>
+<p>Per a actualitzar el camí, hem de cridar el mètode <code>StartPath()</code> del <code>seeker</code> periòdicament. Hem de crear una nova funció amb eixe propòsit:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">void</span><span class="w"> </span><span class="nf">UpdatePath</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">seeker</span><span class="p">.</span><span class="n">IsDone</span><span class="p">())</span>
+<span class="w">        </span><span class="n">seeker</span><span class="p">.</span><span class="n">StartPath</span><span class="p">(</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">OnPathComplete</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Aquesta és la línia de codi que teniem en el mètode <code>Start()</code> (junt amb una comprovació del <code>seeker</code>), però ara la cridarem periòdicament. Per a fer-ho, podem utilitzar el mètode <code>InvokeRepeating()</code> dins del mètode <code>Start()</code>:</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">InvokeRepeating</span><span class="p">(</span><span class="s">"UpdatePath"</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">0.2f</span><span class="p">);</span>
+</code></pre></div></td></tr></tbody></table></div>
+<p>Aquesta línia cridarà el mètode <code>UpdatePath()</code> cada 0.2 segons a partir del moment 0.</p>
+<p>Ara el esquelet hauria de seguir al personatge seguint les línies entre els punts de navegació i utilitzant els JumpPoints per a saltar. Però encara no gira cap a la direcció del moviment.</p>
+<p>Ara hem d'optimitzar el graph de navegació. Anem a personalitzar els enllaços entre els nodes del graf de navegació. Per a això hem d'afegir enllaços (<em>links</em>), però només entre els nodes que nosaltres vullguem.</p>
+<p>Hem de seleccionar cada node i afegir el component <strong>Link</strong>. Per a cada enllaç personalitzat, hem d'afegir el node destí a la propietat <code>End</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/node_links.png" data-title="Node links" data-desc-position="bottom"><img alt="Node links" src="../images/node_links.png"></a></p>
+<p>Observeu que també podem canviar el pes (<code>Cost Factor</code>) de cada enllaç, així com fer-lo d'una direcció (<code>One Way</code>).</p>
+<p>Quan tingues tots els enllaços creats, fes click a "Scan" dins del component Pathfinder per a actualitzar el graf de navegació.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../images/graph_with_node_links.png" data-title="Node links updated" data-desc-position="bottom"><img alt="Node links updated" src="../images/graph_with_node_links.png"></a></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>És una bona idea fer coincidir els JumpPoints amb els nodes del graf de navegació, així l'enemic saltarà exactament quan arribe a un node que estiga connectat amb un altre node a una altura diferent.</p>
+</div>
+<p>Per a que el pathfinding funcione correctament, hem d'ajustar la posició dels nodes, dels JumpPoints, de les plataformes, de la potència del salt i de la propietat <code>nextWaypointDistance</code> de l'agent. Prova diferents disposicions fins que l'enemic puga seguir al jugador correctament.</p>
+<h2 id="tasques">Tasques</h2>
+<ul>
+<li>Afegir mode patrulla: Fes que l'enemic patrulle per una sèrie de punts (2 o 3) quan el personatge no està a prop. Quan el personatge s'acoste prou, que comence a seguir-lo utilitzant el pathfinding.</li>
+<li>Salts diferenciats: Per a que l'enemic puga saltar a diferents alçades, pots crear propietats en els JumpPoints per a indicar la força de salt que ha d'aplicar l'enemic. També pots fer que el salt siga unidireccional, nomes cap a la dreta o cap a l'esquerra.</li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a264c092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.4e0fa4ba.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
